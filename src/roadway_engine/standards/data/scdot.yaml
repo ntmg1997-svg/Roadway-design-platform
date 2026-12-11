@@ -1,0 +1,22 @@
+# SCDOT overlay. Inherits AASHTO; no SCDOT-specific values transcribed yet.
+id: scdot
+name: SCDOT (South Carolina) criteria overlay
+units: us_customary
+inherits: aashto_2018
+
+sources:
+  SCDOT_RDM:
+    title: SCDOT Roadway Design Manual
+    publisher: South Carolina Department of Transportation
+    year: null
+
+parameters:
+  emax_default:
+    value: 0.08
+    source: SCDOT_RDM
+    ref: Superelevation chapter (section to be confirmed)
+    status: placeholder
+    verified: false
+    note: Placeholder. Confirm SCDOT's emax from the current SCDOT Roadway Design Manual.
+
+tables: {}

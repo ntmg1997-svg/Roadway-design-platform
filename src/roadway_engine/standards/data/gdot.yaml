@@ -1,0 +1,22 @@
+# GDOT overlay. Inherits AASHTO; no GDOT-specific values transcribed yet.
+id: gdot
+name: GDOT (Georgia) criteria overlay
+units: us_customary
+inherits: aashto_2018
+
+sources:
+  GDOT_DPM:
+    title: GDOT Design Policy Manual
+    publisher: Georgia Department of Transportation
+    year: null
+
+parameters:
+  emax_default:
+    value: 0.08
+    source: GDOT_DPM
+    ref: Horizontal alignment / superelevation chapter (section to be confirmed)
+    status: placeholder
+    verified: false
+    note: Placeholder. Confirm GDOT's emax from the current GDOT Design Policy Manual.
+
+tables: {}

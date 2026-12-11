@@ -1,0 +1,26 @@
+# NCDOT overlay. Inherits every AASHTO value unless overridden here.
+# NCDOT-specific values have NOT been transcribed yet. Entries below are placeholders
+# that point to where the real value lives; replace them (status: published,
+# verified: true) after checking the current NCDOT Roadway Design Manual.
+id: ncdot
+name: NCDOT (North Carolina) criteria overlay
+units: us_customary
+inherits: aashto_2018
+
+sources:
+  NCDOT_RDM:
+    title: NCDOT Roadway Design Manual
+    publisher: North Carolina Department of Transportation
+    year: 2026
+    url: https://connect.ncdot.gov/projects/Roadway/RDM/2026%20May%20RDM.pdf
+
+parameters:
+  emax_default:
+    value: 0.08
+    source: NCDOT_RDM
+    ref: Superelevation chapter (section to be confirmed)
+    status: placeholder
+    verified: false
+    note: Placeholder equal to the AASHTO 8% table. Confirm NCDOT's emax by facility type and area (rural/urban) from the RDM before design use.
+
+tables: {}

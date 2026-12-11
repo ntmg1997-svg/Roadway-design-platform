@@ -1,0 +1,27 @@
+# Sample two-lane rural roadway, 50 mph, NCDOT criteria.
+# Coordinates are illustrative (NC State Plane-like magnitudes), feet.
+name: Sample rural two-lane
+criteria:
+  design_speed_mph: 50
+  standard: ncdot
+  lane_width_ft: 12
+  lanes_rotated: 1
+  sightline_clearance_ft:
+    PI-1: 30       # lateral clearance to obstruction, ft (from field review)
+  max_grade_pct: 6 # project criterion entered by the designer
+horizontal:
+  name: L-Line
+  start_station: "10+00"
+  pis:
+    - {x: 2000000.0, y: 700000.0, name: POB}
+    - {x: 2001500.0, y: 700600.0, radius: 1200, name: PI-1}
+    - {x: 2002800.0, y: 700300.0, radius: 1500, ls_in: 175, ls_out: 175, name: PI-2}
+    - {x: 2004500.0, y: 701200.0, radius: 2000, name: PI-3}
+    - {x: 2005500.0, y: 701300.0, name: POE}
+vertical:
+  name: L-Line PGL
+  pvis:
+    - {station: "10+00", elevation: 300.00}
+    - {station: "25+00", elevation: 312.00, length: 600, name: PVI-1}
+    - {station: "42+00", elevation: 290.00, length: 400, name: PVI-2}
+    - {station: "55+00", elevation: 302.00}
