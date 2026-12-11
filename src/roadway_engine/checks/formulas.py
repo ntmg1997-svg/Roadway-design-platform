@@ -177,8 +177,9 @@ def superelevation_runoff(
     """(Lr, Lt) per Green Book Eqs. 3-23 and 3-24.
 
     Lr = (w n1) ed bw / delta,   Lt = (eNC / ed) Lr,
-    bw from Table 3-16 for the number of lanes rotated (1 -> 1.00, 1.5 -> 0.83, 2 -> 0.75,
-    2.5 -> 0.70, 3 -> 0.67, 3.5 -> 0.64).
+    bw = [1 + 0.5 (n1 - 1)] / n1 for the number of lanes rotated (1 -> 1.00, 1.5 -> 0.83,
+    2 -> 0.75, 2.5 -> 0.70, 3 -> 0.67, 3.5 -> 0.64); the same values appear in TxDOT RDM
+    Table 4-9 (multilane adjustment factor).
     """
     bw_table = {1.0: 1.0, 1.5: 0.83, 2.0: 0.75, 2.5: 0.70, 3.0: 0.67, 3.5: 0.64}
     bw = bw_table.get(float(lanes_rotated))

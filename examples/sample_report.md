@@ -8,19 +8,9 @@
 * Result: **PASS**: 18 pass, 0 fail, 2 warning, 7 info
 
 > **Source status.** The values below come from sources whose transcription has not been verified, or are placeholders. Confirm each against the governing document before this report is used for design:
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.2.2.2, Brake Reaction Time [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.2.2.3, Braking Distance (Eq. 3-2) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12 [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number) [unverified transcription]
 > * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8.2.2, Length of Spiral (Eq. 3-28, minimum lateral shift) [unverified transcription]
 > * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8.2.2, Length of Spiral (Eq. 3-30, maximum lateral shift) [unverified transcription]
 > * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8.2.2, Length of Spiral (Eq. 3-29, rate of increase of lateral acceleration) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-35, Design Controls for Crest Vertical Curves Based on Stopping Sight Distance (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-34 in the 6th ed.) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.2, Crest Vertical Curves (minimum length L = 3V for appearance) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.3, Sag Vertical Curves (headlight sight distance) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.3, Sag Vertical Curves (upward divergence of light beam) [unverified transcription]
-> * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-37, Design Controls for Sag Vertical Curves (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-36 in the 6th ed.) [unverified transcription]
 
 ## Horizontal curve data
 
@@ -95,8 +85,8 @@
 * Required: 425 ft; provided: -
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-1, Stopping Sight Distance on Grades, level (0%) column (p. 3-2)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.2.2.2, Brake Reaction Time [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.2.2.3, Braking Distance (Eq. 3-2) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.2.2.2, Brake Reaction Time; confirmed by NCDOT Roadway Design Manual, rev. November 2026, Part I Table 3-1 and Section 3.2.1
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.2.2.3, Braking Distance (Eq. 3-2); confirmed by NCDOT Roadway Design Manual, rev. November 2026, Part I Table 3-1 and Section 3.2.1
 * Note: Equation gives 423.7 ft; the rounded table value 425 ft governs.
 
 ### 3. Minimum radius: PI-1 (PASS)
@@ -107,7 +97,7 @@
 * Required (>=): 757.58 ft; provided: 1,200 ft
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
 
 ### 4. Superelevation rate (AASHTO Method 5): PI-1 (INFO)
 
@@ -117,9 +107,9 @@
 * Required: 7 %; provided: -
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12 [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12; confirmed by TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients (GB 2018 p. 3-62); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.6, Tables 4-8 and 4-9 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-6-superelevation-transition-length.html)
 * Note: Design e = 7.0% (rounded up to 0.1%). Runoff Lr = 168 ft and runout Lt = 48 ft for 1 x 12 ft lane(s) rotated, Green Book Eqs. 3-23/3-24.
 * Note: Compare to the agency's published superelevation table before design use.
 
@@ -143,7 +133,7 @@
 * Required (>=): 757.58 ft; provided: 1,500 ft
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
 
 ### 7. Superelevation rate (AASHTO Method 5): PI-2 (INFO)
 
@@ -153,9 +143,9 @@
 * Required: 6.2 %; provided: -
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12 [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12; confirmed by TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients (GB 2018 p. 3-62); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.6, Tables 4-8 and 4-9 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-6-superelevation-transition-length.html)
 * Note: Design e = 6.2% (rounded up to 0.1%). Runoff Lr = 149 ft and runout Lt = 48 ft for 1 x 12 ft lane(s) rotated, Green Book Eqs. 3-23/3-24.
 * Note: Compare to the agency's published superelevation table before design use.
 
@@ -189,7 +179,7 @@
 * Required (>=): 148.8 ft; provided: 175 ft
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Section 3.3.2, Spiral Curves (p. 3-4), runoff length equals spiral length, using GB Eq. 3-23
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients (GB 2018 p. 3-62); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.6, Tables 4-8 and 4-9 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-6-superelevation-transition-length.html)
   * roadway_engine, computed from the cited equation
 
 ### 11. Spiral length vs superelevation runoff (exit): PI-2 (PASS)
@@ -200,7 +190,7 @@
 * Required (>=): 148.8 ft; provided: 175 ft
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Section 3.3.2, Spiral Curves (p. 3-4), runoff length equals spiral length, using GB Eq. 3-23
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients (GB 2018 p. 3-62); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.6, Tables 4-8 and 4-9 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-6-superelevation-transition-length.html)
   * roadway_engine, computed from the cited equation
 
 ### 12. Horizontal sightline offset (SSD): PI-2 (INFO)
@@ -224,7 +214,7 @@
 * Required (>=): 757.58 ft; provided: 2,000 ft
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
 
 ### 14. Superelevation rate (AASHTO Method 5): PI-3 (INFO)
 
@@ -234,9 +224,9 @@
 * Required: 5.1 %; provided: -
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor) [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12 [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12; confirmed by TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.3.8, Maximum Relative Gradients (GB 2018 p. 3-62); confirmed by Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation); TxDOT Roadway Design Manual Section 4.7.6, Tables 4-8 and 4-9 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-6-superelevation-transition-length.html)
 * Note: Design e = 5.1% (rounded up to 0.1%). Runoff Lr = 122 ft and runout Lt = 48 ft for 1 x 12 ft lane(s) rotated, Green Book Eqs. 3-23/3-24.
 * Note: Compare to the agency's published superelevation table before design use.
 
@@ -316,7 +306,7 @@
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-1, Stopping Sight Distance on Grades, level (0%) column (p. 3-2)
   * NCDOT Roadway Design Manual, revised November 2026, Part I Section 3.2.1, Sight Distance General Considerations (p. 3-1)
   * NCDOT Roadway Design Manual, revised November 2026, Part I Section 3.2.1, Sight Distance General Considerations (p. 3-1)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-35, Design Controls for Crest Vertical Curves Based on Stopping Sight Distance (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-34 in the 6th ed.) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-35, Design Controls for Crest Vertical Curves Based on Stopping Sight Distance (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-34 in the 6th ed.); confirmed by TxDOT Roadway Design Manual Section 4.8.2, Table 4-12 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-8-vertical-alignment/4-8-2-vertical-curves.html)
 * Note: K provided = 286.5; tabulated design K = 84 (K is a check on the S<L case only).
 * Note: Sight distance available on this curve = 815 ft vs 425 ft required.
 
@@ -337,7 +327,7 @@
 * Inputs: V_mph = 50
 * Required (>=): 150 ft; provided: 600 ft
 * Sources:
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.2, Crest Vertical Curves (minimum length L = 3V for appearance) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.2, Crest Vertical Curves (minimum length L = 3V for appearance); confirmed by TxDOT Roadway Design Manual Section 4.8.2, Table 4-12 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-8-vertical-alignment/4-8-2-vertical-curves.html)
 
 ### 25. Sag vertical curve, headlight sight distance: PVI-2 (PASS)
 
@@ -347,9 +337,9 @@
 * Required (>=): 0 ft; provided: 400 ft
 * Sources:
   * NCDOT Roadway Design Manual, revised November 2026, Part I Table 3-1, Stopping Sight Distance on Grades, level (0%) column (p. 3-2)
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.3, Sag Vertical Curves (headlight sight distance) [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.3, Sag Vertical Curves (upward divergence of light beam) [unverified transcription]
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-37, Design Controls for Sag Vertical Curves (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-36 in the 6th ed.) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.3, Sag Vertical Curves (headlight sight distance); confirmed by Nebraska DOT Roadway Design Manual Chapter 3, p. 3-30, citing GB 2018 Section 3.4.6.3 (https://dot.nebraska.gov/media/w3gdqtbp/f-chap-3-roadway-alignment.pdf)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.3, Sag Vertical Curves (upward divergence of light beam); confirmed by Nebraska DOT Roadway Design Manual Chapter 3, p. 3-30, citing GB 2018 Section 3.4.6.3 (https://dot.nebraska.gov/media/w3gdqtbp/f-chap-3-roadway-alignment.pdf)
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Table 3-37, Design Controls for Sag Vertical Curves (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-36 in the 6th ed.); confirmed by TxDOT Roadway Design Manual Section 4.8.2, Table 4-12 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-8-vertical-alignment/4-8-2-vertical-curves.html)
 * Note: K provided = 180.4; tabulated design K = 96 (K is a check on the S<L case only).
 * Note: Sight distance available on this curve = 1377 ft vs 425 ft required.
 
@@ -370,4 +360,4 @@
 * Inputs: V_mph = 50
 * Required (>=): 150 ft; provided: 400 ft
 * Sources:
-  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.2, Crest Vertical Curves (minimum length L = 3V for appearance) [unverified transcription]
+  * A Policy on Geometric Design of Highways and Streets, 7th Edition (2018), Section 3.4.6.2, Crest Vertical Curves (minimum length L = 3V for appearance); confirmed by TxDOT Roadway Design Manual Section 4.8.2, Table 4-12 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-8-vertical-alignment/4-8-2-vertical-curves.html)
