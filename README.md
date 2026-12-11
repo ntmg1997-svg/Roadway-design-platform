@@ -50,7 +50,17 @@ Standards live in `src/roadway_engine/standards/data/` as YAML and are swappable
 
 Every value carries `source`, `ref` (section, table or equation), `status` (`published`, `computed` or `placeholder`) and `verified`.
 
-**Current status: no value has been marked verified yet.** The AASHTO values were transcribed without a licensed copy to check against, and tests confirm they agree with the Green Book equations (SSD, crest and sag K, Rmin). The Method 5 superelevation results reproduce a published AASHTO-based table (TxDOT RDM Tables 4-6 and 4-7, 50 mph) within 0.1%. The state overlays contain **placeholders only** (emax), pointing to the manual where the real value lives. Replace them with checked values and set `verified: true` before using any report for design.
+**Current status**
+
+* **NCDOT** values were read directly from the NCDOT Roadway Design Manual (revised November 2026) and are marked `verified: true`:
+  * SSD on grades (Table 3-1)
+  * emax by facility type (Table 3-5) and the bridge limits
+  * spiral policy and "runoff equals spiral length" (Section 3.3.2)
+  * curb and gutter only up to 50 mph design speed (Section 2.2)
+  * 0.5% minimum grade (Section 3.5.3)
+  * hydraulics review when K > 167 (Section 3.5.4)
+* **AASHTO** base values the RDM points to rather than reprints (fmax, K tables, spiral limits, relative gradients) were transcribed without a licensed Green Book copy, so they stay `verified: false`. Tests confirm they agree with the Green Book equations, and RDM Table 3-1 grade columns match Eq. 3-3 within 1.5 ft. Method 5 superelevation reproduces a published AASHTO-based table (TxDOT RDM Tables 4-6 and 4-7, 50 mph) within 0.1%.
+* **GDOT and SCDOT** overlays still hold placeholders only.
 
 ## Layout
 
@@ -70,7 +80,7 @@ src/roadway_engine/
 
 ## Next steps
 
-* Transcribe and verify NCDOT Roadway Design Manual values (emax by facility, superelevation tables, design-speed criteria), then GDOT, then SCDOT.
+* Verify the AASHTO base tables against the Green Book, then transcribe GDOT, then SCDOT.
 * Unsymmetrical vertical curves, compound and reverse curves, passing and decision sight distance.
 * Graphical sightline checks against obstructions from GIS or survey data.
 * Best-fit alignment from traced centerline or ROW points.

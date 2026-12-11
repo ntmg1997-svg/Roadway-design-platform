@@ -7,7 +7,7 @@ def test_available():
     assert {"aashto_2018", "ncdot", "scdot", "gdot"} <= set(available_standards())
 
 
-@pytest.mark.parametrize("sid", ["ncdot", "gdot", "scdot"])
+@pytest.mark.parametrize("sid", ["gdot", "scdot"])
 def test_state_inherits_aashto(sid):
     s = load_standard(sid)
     assert s.chain == [sid, "aashto_2018"]
@@ -51,3 +51,65 @@ parameters:
     s = load_standard("ncdot", [tmp_path])
     assert s.param("emax_default").value == 0.06
     assert s.param("emax_default").citation.verified
+
+
+def test_ncdot_values_from_rdm():
+    s = load_standard("ncdot")
+    assert s.chain == ["ncdot", "aashto_2018"]
+    ssd = s.lookup("stopping_sight_distance_ft", 85)
+    assert ssd.value == 1010 and ssd.citation.verified and "Table 3-1" in ssd.citation.ref
+    # NCDOT level SSD agrees with the AASHTO base for every shared speed
+    base = load_standard("aashto_2018")
+    for v in range(15, 85, 5):
+        assert s.lookup("stopping_sight_distance_ft", v).value == base.lookup("stopping_sight_distance_ft", v).value
+    em = s.param("emax_default")
+    assert em.value == 0.08 and em.citation.verified and em.citation.status == "published"
+    assert s.param("min_grade_pct").value == 0.5
+    assert s.param("k_drainage_review").value == 167
+    # inherited AASHTO values are still flagged as unverified
+    assert not s.lookup("crest_k_ssd", 50).citation.verified
+
+
+def test_ncdot_ssd_on_grade_table():
+    s = load_standard("ncdot")
+    assert s.lookup_grade("stopping_sight_distance_on_grade_ft", 50, 0).value == 425
+    assert s.lookup_grade("stopping_sight_distance_on_grade_ft", 50, -6).value == 474
+    assert s.lookup_grade("stopping_sight_distance_on_grade_ft", 60, 9).value == 495
+    v = s.lookup_grade("stopping_sight_distance_on_grade_ft", 50, -4.5)
+    assert v.interpolated and v.value == pytest.approx((446 + 474) / 2)
+    # each row: level column matches the level table, downgrades >= level
+    for spd, row in s.grade_tables["stopping_sight_distance_on_grade_ft"]["values"].items():
+        assert row[3] == s.lookup("stopping_sight_distance_ft", spd).value
+        assert row[0] >= row[1] >= row[2] >= row[3]
+    with pytest.raises(KeyError):
+        s.lookup_grade("stopping_sight_distance_on_grade_ft", 50, -10)
+
+
+def test_ncdot_ssd_on_grade_matches_aashto_equation():
+    """RDM Table 3-1 grade columns come from GB Eq. 3-3; check within rounding."""
+    from roadway_engine.checks.formulas import ssd_on_grade
+
+    s = load_standard("ncdot")
+    t = s.grade_tables["stopping_sight_distance_on_grade_ft"]
+    for spd, row in t["values"].items():
+        for g, val in zip(t["grades"], row):
+            if g == 0 or (spd, g) == (30, 3):
+                continue  # level column is rounded up to 5 ft; 30 mph +3% is printed as 200 (equation ~190)
+            assert abs(val - ssd_on_grade(spd, g / 100)) < 1.5, (spd, g)
+
+
+def test_ncdot_facility_types():
+    s = load_standard("ncdot")
+    f, cit = s.facility("urban_collector_50mph_or_less")
+    assert f["emax_allowed"] == [0.04] and "Table 3-5" in cit.ref
+    assert s.facility("interstate_freeway")[0]["spirals"] == "required"
+    assert s.facility("curb_and_gutter")[0]["spirals"] == "prohibited"
+    with pytest.raises(KeyError):
+        s.facility("spaceport")
+
+
+def test_ncdot_nov_2026_local_road_note():
+    s = load_standard("ncdot")
+    f, _ = s.facility("local_road")
+    assert f["emax_allowed"] == [0.04, 0.06, 0.08]
+    assert "November 2026" in s.sources["NCDOT_RDM"]["title"]

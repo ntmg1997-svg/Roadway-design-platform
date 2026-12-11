@@ -1,7 +1,11 @@
 # NCDOT overlay. Inherits every AASHTO value unless overridden here.
-# NCDOT-specific values have NOT been transcribed yet. Entries below are placeholders
-# that point to where the real value lives; replace them (status: published,
-# verified: true) after checking the current NCDOT Roadway Design Manual.
+#
+# NCDOT adopts the AASHTO Green Book, 7th Edition (2018) with October 2019 and later errata,
+# and the RDM adds NCDOT-specific requirements (RDM Part I Section 1.1).
+# Values below were transcribed directly from the NCDOT Roadway Design Manual, revised
+# November 2026 (checked 2026-12-11 against the May 2026 edition too; Chapter 3 values are
+# unchanged apart from Table 3-5 Note 3) and are marked verified: true. Re-check them when
+# NCDOT issues a new RDM revision.
 id: ncdot
 name: NCDOT (North Carolina) criteria overlay
 units: us_customary
@@ -9,18 +13,134 @@ inherits: aashto_2018
 
 sources:
   NCDOT_RDM:
-    title: NCDOT Roadway Design Manual
+    title: NCDOT Roadway Design Manual, revised November 2026
     publisher: North Carolina Department of Transportation
-    year: 2026
-    url: https://connect.ncdot.gov/projects/Roadway/RDM/2026%20May%20RDM.pdf
+    year: null
+    url: https://connect.ncdot.gov/projects/Roadway/RDM/2026%20Nov%20RDM.pdf
 
 parameters:
   emax_default:
     value: 0.08
     source: NCDOT_RDM
-    ref: Superelevation chapter (section to be confirmed)
-    status: placeholder
-    verified: false
-    note: Placeholder equal to the AASHTO 8% table. Confirm NCDOT's emax by facility type and area (rural/urban) from the RDM before design use.
+    ref: Part I Section 3.4, Superelevation (p. 3-9), "most commonly used is 8 percent"; use Table 3-5 by facility
+    status: published
+    verified: true
+  emax_on_structures:
+    value: 0.06
+    source: NCDOT_RDM
+    ref: Part I Section 3.4 (p. 3-9) and Table 3-5 Note 5 (p. 3-10), superelevation on bridges not to exceed .06
+    status: published
+    verified: true
+  emax_cored_slab_box_beam:
+    value: 0.04
+    source: NCDOT_RDM
+    ref: Part I Table 3-5 Note 4 (p. 3-10), cored slab and box beam bridges not to exceed .04
+    status: published
+    verified: true
+  min_grade_pct:
+    value: 0.5
+    source: NCDOT_RDM
+    ref: Part I Section 3.5.3, Minimum Grades (p. 3-11)
+    status: published
+    verified: true
+    note: Below 0.5 percent, coordinate with the hydraulic designer and document the decision.
+  k_drainage_review:
+    value: 167
+    source: NCDOT_RDM
+    ref: Part I Section 3.5.4, Vertical Curves (p. 3-11), coordinate with Hydraulics when K > 167
+    status: published
+    verified: true
+  curb_gutter_max_design_speed_mph:
+    value: 50
+    source: NCDOT_RDM
+    ref: Part I Section 2.2, Selection of Design Criteria (p. 2-2), no curb and gutter above 50 mph design speed
+    status: published
+    verified: true
+  spiral_length_equals_runoff:
+    value: 1
+    source: NCDOT_RDM
+    ref: Part I Section 3.3.2, Spiral Curves (p. 3-4), runoff length equals spiral length, using GB Eq. 3-23
+    status: published
+    verified: true
+  driver_eye_height_ft:
+    value: 3.5
+    source: NCDOT_RDM
+    ref: Part I Section 3.2.1, Sight Distance General Considerations (p. 3-1)
+    status: published
+    verified: true
+  object_height_ft:
+    value: 2.0
+    source: NCDOT_RDM
+    ref: Part I Section 3.2.1, Sight Distance General Considerations (p. 3-1)
+    status: published
+    verified: true
 
-tables: {}
+tables:
+  stopping_sight_distance_ft:
+    source: NCDOT_RDM
+    ref: Part I Table 3-1, Stopping Sight Distance on Grades, level (0%) column (p. 3-2)
+    status: published
+    verified: true
+    values: {15: 80, 20: 115, 25: 155, 30: 200, 35: 250, 40: 305, 45: 360, 50: 425,
+             55: 495, 60: 570, 65: 645, 70: 730, 75: 820, 80: 910, 85: 1010}
+
+# Two-way tables keyed by design speed then grade in percent (negative = downgrade).
+grade_tables:
+  stopping_sight_distance_on_grade_ft:
+    source: NCDOT_RDM
+    ref: Part I Table 3-1, Stopping Sight Distance on Grades (p. 3-2), from GB Tables 3-1 and 3-2
+    status: published
+    verified: true
+    note: The 30 mph, 3% upgrade cell is printed as 200 ft in the RDM (equal to level; GB Eq. 3-3 gives about 190 ft). Transcribed as printed.
+    grades: [-9, -6, -3, 0, 3, 6, 9]
+    values:
+      15: [85, 82, 80, 80, 75, 74, 73]
+      20: [126, 120, 116, 115, 109, 107, 104]
+      25: [173, 165, 158, 155, 147, 143, 140]
+      30: [227, 215, 205, 200, 200, 184, 179]
+      35: [287, 271, 257, 250, 237, 229, 222]
+      40: [354, 333, 315, 305, 289, 278, 269]
+      45: [427, 400, 378, 360, 344, 331, 320]
+      50: [507, 474, 446, 425, 405, 388, 375]
+      55: [593, 553, 520, 495, 469, 450, 433]
+      60: [686, 638, 598, 570, 538, 515, 495]
+      65: [785, 728, 682, 645, 612, 584, 561]
+      70: [891, 825, 771, 730, 690, 658, 631]
+      75: [1003, 927, 866, 820, 772, 736, 704]
+      80: [1121, 1035, 965, 910, 859, 817, 782]
+      85: [1246, 1149, 1070, 1010, 949, 902, 862]
+
+# Facility types from RDM Part I Table 3-5, Superelevation Guidelines (p. 3-10).
+# emax_allowed lists the superelevation tables the RDM permits; emax_default is used when
+# the project does not choose one (the first listed, flagged in the report when there is a choice).
+facility_types:
+  source: NCDOT_RDM
+  ref: Part I Table 3-5, Superelevation Guidelines (p. 3-10); spiral use per Section 3.3.2 (p. 3-4)
+  status: published
+  verified: true
+  types:
+    interstate_freeway:
+      label: Interstates, Freeways
+      emax_allowed: [0.08, 0.10]
+      emax_note: Do not use .10 in locations susceptible to icy conditions (Table 3-5 Note 2).
+      spirals: required
+    ramp_loop:
+      label: Ramps, Loops
+      emax_allowed: [0.08]
+    rural_arterial_collector:
+      label: Rural Arterials, Rural Collectors
+      emax_allowed: [0.08]
+    urban_arterial_collector_over_50mph:
+      label: Urban Arterials, Urban Collectors with greater than 50 mph design speed
+      emax_allowed: [0.06]
+    urban_collector_50mph_or_less:
+      label: Urban Collectors with 50 mph or less design speed
+      emax_allowed: [0.04]
+    local_road:
+      label: Local Roads
+      emax_allowed: [0.04, 0.06, 0.08]
+      emax_note: Choose the superelevation table that fits the characteristics of the area; the .08 table can be used in rural mountainous contexts (Table 3-5 Note 3, added in the November 2026 revision).
+    curb_and_gutter:
+      label: Curb and Gutter facilities
+      emax_allowed: [0.04]
+      spirals: prohibited

@@ -23,7 +23,7 @@ def test_sample_project_passes():
     assert rep.passed, [r.to_dict() for r in rep.results if r.status == "FAIL"]
     assert rep.standard.chain == ["ncdot", "aashto_2018"]
     md = rep.to_markdown()
-    assert "PLACEHOLDER" in md and "Table 3-1" in md
+    assert "unverified transcription" in md and "NCDOT Roadway Design Manual" in md
     json.dumps(rep.to_dict())
 
 
@@ -43,7 +43,7 @@ def test_short_crest_fails_and_cites_table():
     r = by_check(rep, "Crest")[0]
     assert r.status == "FAIL"
     assert r.required == pytest.approx(8 * 425**2 / 2158.0, rel=1e-3)
-    assert any("Table 3-34" in c.ref for c in r.citations)
+    assert any("Table 3-35" in c.ref for c in r.citations)
 
 
 def test_sag_pass_and_appearance_warning():
@@ -98,3 +98,59 @@ def test_cli(tmp_path):
     assert out.read_text().startswith("# Geometric design check report")
     assert json.loads(js.read_text())["passed"] is True
     assert lx.read_text().startswith("<?xml")
+
+
+def ncdot_curve(**pi_kw):
+    return HorizontalAlignment([PI(0, 0), PI(3000, 0, radius=1500, name="C1", **pi_kw), PI(5000, 1500)])
+
+
+def test_facility_sets_emax():
+    rep = run_checks(DesignCriteria(45, facility_type="urban_collector_50mph_or_less"), ncdot_curve())
+    assert rep.emax.value == 0.04
+    r = by_check(rep, "Maximum superelevation rate")[0]
+    assert r.status == "INFO" and any("Table 3-5" in c.ref for c in r.citations)
+
+
+def test_facility_rejects_wrong_emax():
+    rep = run_checks(DesignCriteria(45, facility_type="urban_collector_50mph_or_less", emax=0.08), ncdot_curve())
+    assert by_check(rep, "Maximum superelevation rate")[0].status == "FAIL"
+
+
+def test_interstate_requires_spirals():
+    rep = run_checks(DesignCriteria(70, facility_type="interstate_freeway"),
+                     HorizontalAlignment([PI(0, 0), PI(5000, 0, radius=3000), PI(9000, 2000)]))
+    assert by_check(rep, "Spiral transitions required")[0].status == "FAIL"
+
+
+def test_curb_and_gutter_rules():
+    rep = run_checks(DesignCriteria(55, facility_type="curb_and_gutter"), ncdot_curve(ls_in=200, ls_out=200))
+    assert by_check(rep, "Spiral transitions not allowed")[0].status == "FAIL"
+    assert by_check(rep, "Curb and gutter design speed")[0].status == "FAIL"
+
+
+def test_ncdot_spiral_must_cover_runoff():
+    # 60 mph, emax .08, R 1500: e is high, so a 160 ft spiral is shorter than the runoff
+    h = HorizontalAlignment([PI(0, 0), PI(4000, 0, radius=1500, ls_in=160, ls_out=160), PI(7000, 2000)])
+    rep = run_checks(DesignCriteria(60, lanes_rotated=1.5), h)
+    rr = by_check(rep, "Spiral length vs superelevation runoff")
+    assert rr and all(r.status == "FAIL" for r in rr)
+    assert any("Section 3.3.2" in c.ref for c in rr[0].citations)
+    # the AASHTO base only warns
+    rep2 = run_checks(DesignCriteria(60, standard="aashto_2018", lanes_rotated=1.5), h)
+    assert all(r.status == "WARN" for r in by_check(rep2, "Spiral length vs superelevation runoff"))
+
+
+def test_ncdot_min_grade_and_k_drainage():
+    v = VerticalAlignment([PVI(0, 100), PVI(1000, 103, 1000), PVI(2000, 103.0)])  # 0.3% then 0%, K = 333
+    rep = run_checks(DesignCriteria(50), vertical=v)
+    assert {r.status for r in by_check(rep, "Minimum grade")} == {"WARN"}
+    assert by_check(rep, "Minimum grade")[0].required == 0.5
+    assert by_check(rep, "Drainage review")[0].status == "WARN"
+
+
+def test_sightline_uses_downgrade_ssd():
+    h = HorizontalAlignment([PI(0, 0), PI(1500, 0, radius=1200, name="C1"), PI(2500, 800)])
+    v = VerticalAlignment([PVI(0, 200), PVI(h.end_station, 200 - 0.06 * h.end_station)])  # -6% throughout
+    rep = run_checks(DesignCriteria(50), h, v)
+    r = by_check(rep, "Horizontal sightline")[0]
+    assert r.inputs["S_ft"] == 474

@@ -48,6 +48,8 @@ class Standard:
     chain: list[str]
     parameters: dict[str, dict] = field(default_factory=dict)
     tables: dict[str, dict] = field(default_factory=dict)
+    grade_tables: dict[str, dict] = field(default_factory=dict)
+    facility_types: dict | None = None
     sources: dict[str, dict] = field(default_factory=dict)
 
     def _citation(self, entry: dict) -> Citation:
@@ -89,6 +91,36 @@ class Standard:
         lo, hi = keys[i - 1], keys[i]
         t = (speed_mph - lo) / (hi - lo)
         return Value(vals[lo] + t * (vals[hi] - vals[lo]), cit, interpolated=True)
+
+    def has_param(self, key: str) -> bool:
+        return key in self.parameters
+
+    def lookup_grade(self, table: str, speed_mph: float, grade_pct: float) -> Value:
+        """Look up a speed x grade table, interpolating linearly between grade columns."""
+        if table not in self.grade_tables:
+            raise KeyError(f"Standard {self.id!r} has no grade table {table!r}")
+        e = self.grade_tables[table]
+        grades = [float(g) for g in e["grades"]]
+        rows = {float(k): v for k, v in e["values"].items()}
+        if float(speed_mph) not in rows:
+            raise KeyError(f"Design speed {speed_mph} mph is not in {table}.")
+        row = [float(v) for v in rows[float(speed_mph)]]
+        if grade_pct < grades[0] or grade_pct > grades[-1]:
+            raise KeyError(f"Grade {grade_pct:.2f}% is outside {table} ({grades[0]:g} to {grades[-1]:g}%).")
+        cit = self._citation(e)
+        if grade_pct in grades:
+            return Value(row[grades.index(grade_pct)], cit)
+        i = bisect.bisect_left(grades, grade_pct)
+        t = (grade_pct - grades[i - 1]) / (grades[i] - grades[i - 1])
+        return Value(row[i - 1] + t * (row[i] - row[i - 1]), cit, interpolated=True)
+
+    def facility(self, facility_type: str) -> tuple[dict, Citation]:
+        if not self.facility_types:
+            raise KeyError(f"Standard {self.id!r} defines no facility types.")
+        types = self.facility_types["types"]
+        if facility_type not in types:
+            raise KeyError(f"Unknown facility type {facility_type!r} for {self.id}; choose from {sorted(types)}.")
+        return types[facility_type], self._citation(self.facility_types)
 
     def placeholders(self) -> list[str]:
         out = [k for k, e in self.parameters.items() if e.get("status") == "placeholder"]
@@ -134,4 +166,8 @@ def load_standard(std_id: str, extra_dirs: list[str | Path] | None = None) -> St
             std.parameters[k] = {**e, "_from": doc["id"]}
         for k, e in (doc.get("tables") or {}).items():
             std.tables[k] = {**e, "_from": doc["id"]}
+        for k, e in (doc.get("grade_tables") or {}).items():
+            std.grade_tables[k] = {**e, "_from": doc["id"]}
+        if doc.get("facility_types"):
+            std.facility_types = {**doc["facility_types"], "_from": doc["id"]}
     return std

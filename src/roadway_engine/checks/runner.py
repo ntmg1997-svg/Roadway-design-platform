@@ -22,6 +22,9 @@ PASS, FAIL, WARN, INFO = "PASS", "FAIL", "WARN", "INFO"
 class DesignCriteria:
     design_speed_mph: float
     standard: str = "ncdot"
+    # Facility type from the standard's facility table (NCDOT RDM Table 3-5), e.g.
+    # "rural_arterial_collector". Drives emax selection and spiral policy when given.
+    facility_type: str | None = None
     emax: float | None = None  # override the standard's default emax (decimal)
     lane_width_ft: float = 12.0
     lanes_rotated: float = 1.0
@@ -133,12 +136,8 @@ def run_checks(
 ) -> Report:
     std = standard or load_standard(criteria.standard)
     V = criteria.design_speed_mph
-    if criteria.emax is not None:
-        emax = _Override(criteria.emax)
-    else:
-        emax = std.param("emax_default")
-
     results: list[CheckResult] = []
+    emax, facility = _resolve_emax(criteria, std, results)
     ssd = std.lookup("stopping_sight_distance_ft", V)
     t = std.param("brake_reaction_time_s")
     a = std.param("deceleration_rate_ft_s2")
@@ -160,10 +159,48 @@ def run_checks(
         )
     )
     if horizontal is not None:
-        results += _horizontal_checks(horizontal, criteria, std, emax, ssd)
+        results += _horizontal_checks(horizontal, criteria, std, emax, ssd, facility, vertical)
     if vertical is not None:
         results += _vertical_checks(vertical, criteria, std, ssd)
     return Report(std, criteria, emax, horizontal, vertical, results)
+
+
+def _resolve_emax(c: DesignCriteria, std: Standard, results: list) -> tuple[object, dict | None]:
+    """Pick emax: project value, else the facility table, else the standard default."""
+    facility = None
+    if c.facility_type:
+        facility, fcit = std.facility(c.facility_type)
+        allowed = [float(x) for x in facility["emax_allowed"]]
+        notes = [facility["emax_note"]] if facility.get("emax_note") else []
+        if c.emax is not None:
+            ok = any(abs(c.emax - a) < 1e-9 for a in allowed)
+            emax = _Override(c.emax)
+            status = PASS if ok else FAIL
+            if not ok:
+                notes.append("The project emax is not one of the superelevation tables allowed for this facility.")
+        else:
+            emax = _Override(allowed[0], fcit)
+            status = INFO
+            if len(allowed) > 1:
+                notes.append(f"More than one table is allowed; using {allowed[0]:.2f}. Set emax to choose.")
+        results.append(CheckResult(
+            "Maximum superelevation rate for facility", facility["label"], "All", status,
+            None, emax.value, "", f"in {', '.join(f'{a:.2f}' for a in allowed)}",
+            "emax from the agency superelevation guidelines table",
+            {"facility_type": c.facility_type, "emax": emax.value, "allowed": ", ".join(map(str, allowed))},
+            [fcit], notes,
+        ))
+        if c.facility_type == "curb_and_gutter" and std.has_param("curb_gutter_max_design_speed_mph"):
+            lim = std.param("curb_gutter_max_design_speed_mph")
+            results.append(CheckResult(
+                "Curb and gutter design speed", facility["label"], "All",
+                PASS if c.design_speed_mph <= lim.value else FAIL, lim.value, c.design_speed_mph,
+                "mph", "<=", "Vd <= limit for curb and gutter", {"V_mph": c.design_speed_mph}, [lim.citation],
+            ))
+        return emax, facility
+    if c.emax is not None:
+        return _Override(c.emax), None
+    return std.param("emax_default"), None
 
 
 @dataclass(frozen=True)
@@ -172,7 +209,25 @@ class _Override:
     citation: Citation = PROJECT
 
 
-def _horizontal_checks(h, c, std, emax, ssd) -> list[CheckResult]:
+def _design_ssd_for_curve(std, V, ssd, vertical, cv):
+    """SSD for a horizontal curve: grade-adjusted (downgrade governs on a two-way road)
+    when the standard has a grade table and a profile covers the curve."""
+    if vertical is None or "stopping_sight_distance_on_grade_ft" not in std.grade_tables:
+        return ssd, None
+    mid = 0.5 * (cv.ts_station + cv.st_station)
+    if not (vertical.start_station <= mid <= vertical.end_station):
+        return ssd, None
+    g = abs(vertical.grade_at(mid)) * 100
+    try:
+        v = std.lookup_grade("stopping_sight_distance_on_grade_ft", V, -g)
+    except KeyError:
+        return ssd, None
+    if v.value <= ssd.value:
+        return ssd, g
+    return v, g
+
+
+def _horizontal_checks(h, c, std, emax, ssd, facility=None, vertical=None) -> list[CheckResult]:
     V = c.design_speed_mph
     out: list[CheckResult] = []
     fmax = std.lookup("side_friction_fmax", V)
@@ -256,12 +311,50 @@ def _horizontal_checks(h, c, std, emax, ssd) -> list[CheckResult]:
                     )
                 )
 
-        hso = F.horizontal_sightline_offset(R, ssd.value)
+        policy = (facility or {}).get("spirals")
+        if policy == "required" and not cv.has_spirals:
+            out.append(CheckResult(
+                "Spiral transitions required", label, loc, FAIL, None, None, "", "",
+                "facility requires spiral transitions", {"facility": facility["label"]},
+                [std.facility(c.facility_type)[1]],
+            ))
+        elif policy == "prohibited" and cv.has_spirals:
+            out.append(CheckResult(
+                "Spiral transitions not allowed", label, loc, FAIL, None, None, "", "",
+                "facility does not allow spiral transitions", {"facility": facility["label"]},
+                [std.facility(c.facility_type)[1]],
+            ))
+
+        if cv.has_spirals and R >= rmin - 1e-6:
+            strict = std.has_param("spiral_length_equals_runoff")
+            cits = [mrg.citation, ENGINE]
+            if strict:
+                cits.insert(0, std.param("spiral_length_equals_runoff").citation)
+            for which, ls in (("entry", cv.ls_in), ("exit", cv.ls_out)):
+                if ls <= 0:
+                    continue
+                ok = ls >= lr - 1e-6
+                out.append(CheckResult(
+                    f"Spiral length vs superelevation runoff ({which})", label, loc,
+                    PASS if ok else (FAIL if strict else WARN), lr, ls, "ft", ">=",
+                    "Lr = (w n1) ed bw / delta; spiral length = runoff length",
+                    {"e_pct": e_pct, "max_relative_gradient_pct": mrg.value, "w_ft": c.lane_width_ft,
+                     "n1": c.lanes_rotated},
+                    cits,
+                    [] if ok else ["The spiral is shorter than the runoff needed, so the edge of pavement "
+                                   "would rotate faster than the maximum relative gradient."],
+                ))
+
+        ssd_c, g_c = _design_ssd_for_curve(std, V, ssd, vertical, cv)
+        hso = F.horizontal_sightline_offset(R, ssd_c.value)
         clearance = c.sightline_clearance_ft.get(cv.pi_index, c.sightline_clearance_ft.get(cv.name or ""))
         notes = ["R is taken as the centreline radius; use the inside-lane centre radius for final checks."]
-        if ssd.value > cv.arc_length:
+        if g_c is not None:
+            notes.append(f"Grade at mid-curve is {g_c:.2f}%; SSD {ssd_c.value:.0f} ft "
+                         f"{'(downgrade, interpolated)' if ssd_c.interpolated else ''} used for a two-way road.")
+        if ssd_c.value > cv.arc_length:
             notes.append(
-                f"SSD ({ssd.value:g} ft) exceeds the circular arc length ({cv.arc_length:.0f} ft); "
+                f"SSD ({ssd_c.value:.0f} ft) exceeds the circular arc length ({cv.arc_length:.0f} ft); "
                 "the formula is conservative here. Confirm with a graphical sightline check."
             )
         if clearance is None:
@@ -280,8 +373,8 @@ def _horizontal_checks(h, c, std, emax, ssd) -> list[CheckResult]:
                 units="ft",
                 comparison=">=",
                 equation="HSO = R [1 - cos(28.65 S / R)]",
-                inputs={"R_ft": R, "S_ft": ssd.value},
-                citations=[ssd.citation, ENGINE],
+                inputs={"R_ft": R, "S_ft": ssd_c.value},
+                citations=[ssd_c.citation, ENGINE],
                 notes=notes,
             )
         )
@@ -296,6 +389,13 @@ def _vertical_checks(v, c, std, ssd) -> list[CheckResult]:
     hh = std.param("headlight_height_ft")
     beta = std.param("headlight_beam_angle_deg")
     lfac = std.param("min_vertical_curve_length_per_mph")
+    if c.min_grade_pct is not None:
+        min_g = _Override(c.min_grade_pct)
+    elif std.has_param("min_grade_pct"):
+        min_g = std.param("min_grade_pct")
+    else:
+        min_g = None
+    k_drain = std.param("k_drainage_review") if std.has_param("k_drainage_review") else None
 
     for i, g in enumerate(v.grades):
         g_pct = abs(g * 100)
@@ -306,12 +406,13 @@ def _vertical_checks(v, c, std, ssd) -> list[CheckResult]:
                 PASS if g_pct <= c.max_grade_pct + 1e-9 else FAIL,
                 c.max_grade_pct, g_pct, "%", "<=", "|g| <= g_max", {"g_pct": g * 100}, [PROJECT],
             ))
-        if c.min_grade_pct is not None:
+        if min_g is not None:
             out.append(CheckResult(
                 "Minimum grade", f"Grade {i + 1}", loc,
-                PASS if g_pct >= c.min_grade_pct - 1e-9 else WARN,
-                c.min_grade_pct, g_pct, "%", ">=", "|g| >= g_min (check within vertical curves too)",
-                {"g_pct": g * 100}, [PROJECT],
+                PASS if g_pct >= min_g.value - 1e-9 else WARN,
+                min_g.value, g_pct, "%", ">=", "|g| >= g_min (check within vertical curves too)",
+                {"g_pct": g * 100}, [min_g.citation],
+                [min_g.citation.note] if g_pct < min_g.value - 1e-9 and min_g.citation.note else [],
             ))
 
     for vc in v.curves:
@@ -349,6 +450,15 @@ def _vertical_checks(v, c, std, ssd) -> list[CheckResult]:
             status = WARN
             notes.append("Length satisfies the equation (S>L case) but K is below the tabulated value.")
         out.append(CheckResult(name, label, loc, status, l_req, vc.length, "ft", ">=", eq, inputs, cits, notes))
+
+        if k_drain is not None and vc.k_value is not None:
+            out.append(CheckResult(
+                "Drainage review for flat vertical curve", label, loc,
+                PASS if vc.k_value <= k_drain.value else WARN, k_drain.value, vc.k_value, "", "<=",
+                "K <= limit, otherwise coordinate with Hydraulics", {"K": vc.k_value}, [k_drain.citation],
+                [] if vc.k_value <= k_drain.value else
+                ["K exceeds the review limit: coordinate with the Hydraulics Unit on hydroplaning and drainage."],
+            ))
 
         l_min = lfac.value * V
         out.append(CheckResult(

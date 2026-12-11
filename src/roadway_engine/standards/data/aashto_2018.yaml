@@ -105,28 +105,28 @@ tables:
              50: 0.14, 55: 0.13, 60: 0.12, 65: 0.11, 70: 0.10, 75: 0.09, 80: 0.08}
   average_running_speed_mph:
     source: GB2018
-    ref: Section 3.3.5.2, Method 5 distribution of e and f (average running speed by design speed)
+    ref: Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12
     status: published
     verified: false
     values: {15: 15, 20: 20, 25: 24, 30: 28, 35: 32, 40: 36, 45: 40, 50: 44,
              55: 48, 60: 52, 65: 55, 70: 58, 75: 61, 80: 64}
   crest_k_ssd:
     source: GB2018
-    ref: Table 3-34, Design Controls for Crest Vertical Curves Based on Stopping Sight Distance
+    ref: Table 3-35, Design Controls for Crest Vertical Curves Based on Stopping Sight Distance (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-34 in the 6th ed.)
     status: published
     verified: false
     values: {15: 3, 20: 7, 25: 12, 30: 19, 35: 29, 40: 44, 45: 61, 50: 84,
              55: 114, 60: 151, 65: 193, 70: 247, 75: 312, 80: 384}
   sag_k_ssd:
     source: GB2018
-    ref: Table 3-36, Design Controls for Sag Vertical Curves
+    ref: Table 3-37, Design Controls for Sag Vertical Curves (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-36 in the 6th ed.)
     status: published
     verified: false
     values: {15: 10, 20: 17, 25: 26, 30: 37, 35: 49, 40: 64, 45: 79, 50: 96,
              55: 115, 60: 136, 65: 157, 70: 181, 75: 206, 80: 231}
   max_relative_gradient_percent:
     source: GB2018
-    ref: Table 3-15, Maximum Relative Gradients (superelevation runoff)
+    ref: Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number)
     status: published
     verified: false
     values: {15: 0.78, 20: 0.74, 25: 0.70, 30: 0.66, 35: 0.62, 40: 0.58, 45: 0.54, 50: 0.50,

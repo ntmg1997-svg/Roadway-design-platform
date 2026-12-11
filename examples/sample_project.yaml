@@ -4,6 +4,7 @@ name: Sample rural two-lane
 criteria:
   design_speed_mph: 50
   standard: ncdot
+  facility_type: rural_arterial_collector   # NCDOT RDM Table 3-5 -> emax .08
   lane_width_ft: 12
   lanes_rotated: 1
   sightline_clearance_ft:
