@@ -121,3 +121,23 @@ def test_runoff():
     lr, lt = F.superelevation_runoff(6.0, 0.50, 12, 1)
     assert lr == pytest.approx(144.0)
     assert lt == pytest.approx(48.0)
+
+
+# TxDOT RDM Table 4-7 (emax = 8%), radii for e = 3, 5, 7 % at every design speed.
+TXDOT_EMAX8_ALL = {
+    3.0: [415, 730, 1070, 1480, 1960, 2510, 3130, 3820, 4580, 5420, 6140, 6930, 7780, 8700],
+    5.0: [172, 314, 499, 727, 991, 1310, 1650, 2040, 2470, 2960, 3410, 3910, 4460, 5050],
+    7.0: [70, 135, 231, 360, 518, 716, 933, 1190, 1480, 1820, 2180, 2580, 3010, 3480],
+}
+TXDOT_RMIN_EMAX8 = [38, 76, 134, 214, 314, 444, 587, 758, 960, 1200, 1480, 1810, 2210, 2670]
+
+
+def test_method5_all_speeds_against_txdot_table_4_7():
+    """Confirms fmax and the average running speeds used by Method 5 at every speed."""
+    for i, v in enumerate(SPEEDS):
+        f = STD.lookup("side_friction_fmax", v).value
+        vr = STD.lookup("average_running_speed_mph", v).value
+        assert F.min_radius(v, 0.08, f) == pytest.approx(TXDOT_RMIN_EMAX8[i], abs=max(1.0, 0.005 * TXDOT_RMIN_EMAX8[i])), v
+        for e_pct, radii in TXDOT_EMAX8_ALL.items():
+            e, _ = F.superelevation_method5(radii[i], v, 0.08, f, vr)
+            assert e * 100 == pytest.approx(e_pct, abs=0.1), (v, e_pct)

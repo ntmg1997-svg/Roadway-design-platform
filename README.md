@@ -59,7 +59,16 @@ Every value carries `source`, `ref` (section, table or equation), `status` (`pub
   * curb and gutter only up to 50 mph design speed (Section 2.2)
   * 0.5% minimum grade (Section 3.5.3)
   * hydraulics review when K > 167 (Section 3.5.4)
-* **AASHTO** base values the RDM points to rather than reprints (fmax, K tables, spiral limits, relative gradients) were transcribed without a licensed Green Book copy, so they stay `verified: false`. Tests confirm they agree with the Green Book equations, and RDM Table 3-1 grade columns match Eq. 3-3 within 1.5 ft. Method 5 superelevation reproduces a published AASHTO-based table (TxDOT RDM Tables 4-6 and 4-7, 50 mph) within 0.1%.
+* **AASHTO** base values were checked online on 2026-12-11 against public manuals that reprint the Green Book 2018 tables, and each verified entry lists its `confirmed_by` sources:
+  * SSD, driver eye and object heights: NCDOT RDM
+  * crest and sag K: TxDOT RDM Table 4-12
+  * fmax: Iowa DM Table 2B.1, citing GB Table 3-7
+  * maximum relative gradients: Iowa Table 2B.2 and TxDOT Table 4-8
+  * headlight height and beam angle: Nebraska RDM
+  * 3V minimum length: TxDOT
+  * running speeds for Method 5: Method 5 reproduces TxDOT Table 4-7 within 0.08% at every speed
+  * The check corrected the maximum relative gradients, which had been entered with the pre-2018 values.
+  * Still unverified: the spiral length limits (p min 0.66 ft, p max 3.3 ft, C 4 ft/s³), because no public reprint was found.
 * **GDOT and SCDOT** overlays still hold placeholders only.
 
 ## Layout

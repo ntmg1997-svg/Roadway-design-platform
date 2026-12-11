@@ -27,6 +27,10 @@ def test_every_entry_cited():
             assert e.get("source") in s.sources, (sid, k)
             assert e.get("ref"), (sid, k)
             assert e.get("status") in {"published", "computed", "placeholder"}, (sid, k)
+            for c in e.get("confirmed_by", []):
+                assert c in s.confirmations, (sid, k, c)
+            if e.get("verified") and e.get("_from") == "aashto_2018":
+                assert e.get("confirmed_by"), (sid, k)
 
 
 def test_lookup_rejects_unlisted_speed_unless_interpolating():
@@ -66,8 +70,9 @@ def test_ncdot_values_from_rdm():
     assert em.value == 0.08 and em.citation.verified and em.citation.status == "published"
     assert s.param("min_grade_pct").value == 0.5
     assert s.param("k_drainage_review").value == 167
-    # inherited AASHTO values are still flagged as unverified
-    assert not s.lookup("crest_k_ssd", 50).citation.verified
+    # inherited AASHTO values carry their own verification status
+    assert s.lookup("crest_k_ssd", 50).citation.verified
+    assert not s.param("spiral_p_min_ft").citation.verified
 
 
 def test_ncdot_ssd_on_grade_table():
@@ -113,3 +118,20 @@ def test_ncdot_nov_2026_local_road_note():
     f, _ = s.facility("local_road")
     assert f["emax_allowed"] == [0.04, 0.06, 0.08]
     assert "November 2026" in s.sources["NCDOT_RDM"]["title"]
+
+
+def test_gb2018_relative_gradients():
+    """GB 2018 p. 3-62 as reproduced by Iowa DM Table 2B.2 and TxDOT RDM Table 4-8."""
+    s = load_standard("aashto_2018")
+    expected = {15: 0.89, 20: 0.80, 25: 0.73, 30: 0.67, 35: 0.62, 40: 0.57, 45: 0.53}
+    expected.update({v: 0.50 for v in range(50, 85, 5)})
+    for v, g in expected.items():
+        assert s.lookup("max_relative_gradient_percent", v).value == g
+
+
+def test_confirmation_shown_in_label():
+    s = load_standard("aashto_2018")
+    lbl = s.lookup("sag_k_ssd", 50).citation.label()
+    assert "confirmed by TxDOT Roadway Design Manual Section 4.8.2" in lbl
+    assert "unverified" not in lbl
+    assert "unverified" in s.param("spiral_c_ft_s3").citation.label()

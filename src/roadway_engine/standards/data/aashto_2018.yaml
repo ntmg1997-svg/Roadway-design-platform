@@ -3,10 +3,12 @@
 # status:   published   = a value printed in the source document
 #           computed    = derived by the engine from the source's equations
 #           placeholder = NOT verified; do not use for design until replaced
-# verified: false means the transcription below has not yet been checked
-#           line-by-line against a licensed copy of the source. Table and section
-#           numbers follow the Green Book 6th/7th edition numbering and must be
-#           confirmed by the engineer of record.
+# verified: true  means the value was confirmed against at least one public document that
+#           reproduces the Green Book 2018 value (listed in `confirmed_by`), or is
+#           reproduced exactly by the engine from a published table (noted in `note`).
+# verified: false means no public reproduction was found yet; check against a licensed
+#           Green Book copy before design use.
+# Online check done 2026-12-11.
 id: aashto_2018
 name: AASHTO Green Book (7th ed., 2018) base criteria
 units: us_customary
@@ -18,67 +20,89 @@ sources:
     publisher: AASHTO
     year: 2018
 
+# Public documents used to confirm GB2018 values (cited in `confirmed_by`).
+confirmations:
+  NCDOT_RDM_2026: NCDOT Roadway Design Manual, rev. November 2026, Part I Table 3-1 and Section 3.2.1
+  TXDOT_RDM_4_7_5: TxDOT Roadway Design Manual Section 4.7.5, Tables 4-6 and 4-7 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-5-superelevation-rate-on-rural-and-high-speed-.html)
+  TXDOT_RDM_4_7_6: TxDOT Roadway Design Manual Section 4.7.6, Tables 4-8 and 4-9 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-7-horizontal-alignment/4-7-6-superelevation-transition-length.html)
+  TXDOT_RDM_4_8_2: TxDOT Roadway Design Manual Section 4.8.2, Table 4-12 (https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-8-vertical-alignment/4-8-2-vertical-curves.html)
+  IOWA_DM_2B: Iowa DOT Design Manual 2B, Tables 2B.1 and 2B.2, citing GB 2018 Table 3-7 and p. 3-62 (https://iowadot.gov/design-manual/chapter-2-alignments/2b-superelevation)
+  NDOT_RDM_3: Nebraska DOT Roadway Design Manual Chapter 3, p. 3-30, citing GB 2018 Section 3.4.6.3 (https://dot.nebraska.gov/media/w3gdqtbp/f-chap-3-roadway-alignment.pdf)
+
 parameters:
   brake_reaction_time_s:
     value: 2.5
     source: GB2018
     ref: Section 3.2.2.2, Brake Reaction Time
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NCDOT_RDM_2026]
+    note: NCDOT RDM Table 3-1 grade columns are reproduced by Eq. 3-3 with t = 2.5 s and a = 11.2 ft/s2 to within 1.5 ft.
   deceleration_rate_ft_s2:
     value: 11.2
     source: GB2018
     ref: Section 3.2.2.3, Braking Distance (Eq. 3-2)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NCDOT_RDM_2026]
+    note: NCDOT RDM Table 3-1 grade columns are reproduced by Eq. 3-3 with t = 2.5 s and a = 11.2 ft/s2 to within 1.5 ft.
   driver_eye_height_ft:
     value: 3.5
     source: GB2018
     ref: Section 3.2.6.1, Height of Driver's Eye
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NCDOT_RDM_2026, NDOT_RDM_3]
   object_height_ft:
     value: 2.0
     source: GB2018
     ref: Section 3.2.6.2, Height of Object (stopping sight distance)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NCDOT_RDM_2026]
   headlight_height_ft:
     value: 2.0
     source: GB2018
     ref: Section 3.4.6.3, Sag Vertical Curves (headlight sight distance)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NDOT_RDM_3]
   headlight_beam_angle_deg:
     value: 1.0
     source: GB2018
     ref: Section 3.4.6.3, Sag Vertical Curves (upward divergence of light beam)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NDOT_RDM_3]
   min_vertical_curve_length_per_mph:
     value: 3.0
     source: GB2018
     ref: Section 3.4.6.2, Crest Vertical Curves (minimum length L = 3V for appearance)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [TXDOT_RDM_4_8_2]
+    note: TxDOT gives 3V as the preferable minimum and says it is not a design control; the engine reports it as a warning.
   spiral_p_min_ft:
     value: 0.66
     source: GB2018
     ref: Section 3.3.8.2.2, Length of Spiral (Eq. 3-28, minimum lateral shift)
     status: published
     verified: false
+    note: No public reproduction of this GB 2018 value was found in the 2026-12-11 online check.
   spiral_p_max_ft:
     value: 3.3
     source: GB2018
     ref: Section 3.3.8.2.2, Length of Spiral (Eq. 3-30, maximum lateral shift)
     status: published
     verified: false
+    note: No public reproduction of this GB 2018 value was found in the 2026-12-11 online check.
   spiral_c_ft_s3:
     value: 4.0
     source: GB2018
     ref: Section 3.3.8.2.2, Length of Spiral (Eq. 3-29, rate of increase of lateral acceleration)
     status: published
     verified: false
+    note: No public reproduction of this GB 2018 value was found in the 2026-12-11 online check.
   emax_default:
     value: 0.08
     source: GB2018
@@ -93,41 +117,50 @@ tables:
     source: GB2018
     ref: Table 3-1, Stopping Sight Distance on Level Roadways (design values)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [NCDOT_RDM_2026]
     values: {15: 80, 20: 115, 25: 155, 30: 200, 35: 250, 40: 305, 45: 360, 50: 425,
              55: 495, 60: 570, 65: 645, 70: 730, 75: 820, 80: 910}
   side_friction_fmax:
     source: GB2018
     ref: Table 3-7, Minimum Radius Using Limiting Values of e and f (maximum side friction factor)
     status: published
-    verified: false
-    values: {10: 0.38, 15: 0.32, 20: 0.27, 25: 0.23, 30: 0.20, 35: 0.18, 40: 0.16, 45: 0.15,
+    verified: true
+    confirmed_by: [IOWA_DM_2B, TXDOT_RDM_4_7_5]
+    note: Iowa Table 2B.1 reproduces GB 2018 Table 3-7 fmax for 15-80 mph; TxDOT Table 4-7 e = 8% radii match Rmin from these values.
+    values: {15: 0.32, 20: 0.27, 25: 0.23, 30: 0.20, 35: 0.18, 40: 0.16, 45: 0.15,
              50: 0.14, 55: 0.13, 60: 0.12, 65: 0.11, 70: 0.10, 75: 0.09, 80: 0.08}
   average_running_speed_mph:
     source: GB2018
     ref: Section 3.3.5, Method 5 distribution of e and f (average running speed by design speed); design e tables are Tables 3-8 to 3-12
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [TXDOT_RDM_4_7_5]
+    note: Verified indirectly. Method 5 with these running speeds reproduces TxDOT Table 4-7 (emax 8%) within 0.08% of e at every speed from 15 to 80 mph.
     values: {15: 15, 20: 20, 25: 24, 30: 28, 35: 32, 40: 36, 45: 40, 50: 44,
              55: 48, 60: 52, 65: 55, 70: 58, 75: 61, 80: 64}
   crest_k_ssd:
     source: GB2018
     ref: Table 3-35, Design Controls for Crest Vertical Curves Based on Stopping Sight Distance (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-34 in the 6th ed.)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [TXDOT_RDM_4_8_2]
     values: {15: 3, 20: 7, 25: 12, 30: 19, 35: 29, 40: 44, 45: 61, 50: 84,
              55: 114, 60: 151, 65: 193, 70: 247, 75: 312, 80: 384}
   sag_k_ssd:
     source: GB2018
     ref: Table 3-37, Design Controls for Sag Vertical Curves (7th ed. numbering as cited by NCDOT RDM 3.5.4; Table 3-36 in the 6th ed.)
     status: published
-    verified: false
+    verified: true
+    confirmed_by: [TXDOT_RDM_4_8_2]
     values: {15: 10, 20: 17, 25: 26, 30: 37, 35: 49, 40: 64, 45: 79, 50: 96,
              55: 115, 60: 136, 65: 157, 70: 181, 75: 206, 80: 231}
   max_relative_gradient_percent:
     source: GB2018
-    ref: Section 3.3.8, Maximum Relative Gradients table for superelevation runoff (Table 3-15 in the 6th ed.; confirm 7th ed. number)
+    ref: Section 3.3.8, Maximum Relative Gradients (GB 2018 p. 3-62)
     status: published
-    verified: false
-    values: {15: 0.78, 20: 0.74, 25: 0.70, 30: 0.66, 35: 0.62, 40: 0.58, 45: 0.54, 50: 0.50,
-             55: 0.47, 60: 0.45, 65: 0.43, 70: 0.40, 75: 0.38, 80: 0.35}
+    verified: true
+    confirmed_by: [IOWA_DM_2B, TXDOT_RDM_4_7_6]
+    note: Corrected 2026-12-11. The earlier transcription used the pre-2018 values (0.78 down to 0.35); GB 2018 holds 0.50 from 50 to 80 mph.
+    values: {15: 0.89, 20: 0.80, 25: 0.73, 30: 0.67, 35: 0.62, 40: 0.57, 45: 0.53, 50: 0.50,
+             55: 0.50, 60: 0.50, 65: 0.50, 70: 0.50, 75: 0.50, 80: 0.50}

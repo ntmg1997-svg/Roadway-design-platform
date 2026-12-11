@@ -23,6 +23,7 @@ class Citation:
     status: str  # published | computed | placeholder
     verified: bool
     note: str | None = None
+    confirmed_by: tuple[str, ...] = ()
 
     def label(self) -> str:
         flags = []
@@ -31,7 +32,8 @@ class Citation:
         if not self.verified:
             flags.append("unverified transcription")
         tail = f" [{', '.join(flags)}]" if flags else ""
-        return f"{self.source}, {self.ref}{tail}"
+        conf = f"; confirmed by {'; '.join(self.confirmed_by)}" if self.confirmed_by else ""
+        return f"{self.source}, {self.ref}{conf}{tail}"
 
 
 @dataclass(frozen=True)
@@ -51,6 +53,7 @@ class Standard:
     grade_tables: dict[str, dict] = field(default_factory=dict)
     facility_types: dict | None = None
     sources: dict[str, dict] = field(default_factory=dict)
+    confirmations: dict[str, str] = field(default_factory=dict)
 
     def _citation(self, entry: dict) -> Citation:
         src = self.sources.get(entry.get("source"), {})
@@ -64,6 +67,7 @@ class Standard:
             status=entry.get("status", "placeholder"),
             verified=bool(entry.get("verified", False)),
             note=entry.get("note"),
+            confirmed_by=tuple(self.confirmations.get(c, c) for c in entry.get("confirmed_by", [])),
         )
 
     def param(self, key: str) -> Value:
@@ -162,6 +166,7 @@ def load_standard(std_id: str, extra_dirs: list[str | Path] | None = None) -> St
     std = Standard(id=chain[0]["id"], name=chain[0]["name"], chain=[d["id"] for d in chain])
     for doc in reversed(chain):  # base first, overlays override
         std.sources.update(doc.get("sources") or {})
+        std.confirmations.update(doc.get("confirmations") or {})
         for k, e in (doc.get("parameters") or {}).items():
             std.parameters[k] = {**e, "_from": doc["id"]}
         for k, e in (doc.get("tables") or {}).items():
